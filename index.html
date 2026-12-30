@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <title>ClimaNow | Previsão do Tempo</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      color: white;
+      background: linear-gradient(
+        135deg,
+        #111b45,
+        #273b80,
+        #6949a8
+      );
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #8fe6ff;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.15);
+      padding: 12px 20px;
+      border-radius: 30px;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 65px 0;
+    }
+
+    .cidade {
+      font-size: 22px;
+      opacity: 0.85;
+    }
+
+    .temperatura {
+      font-size: clamp(75px, 15vw, 140px);
+      font-weight: 800;
+      letter-spacing: -5px;
+    }
+
+    .descricao {
+      font-size: 27px;
+      margin-bottom: 12px;
+    }
+
+    .sensacao {
+      opacity: 0.75;
+    }
+
+    .sol {
+      font-size: clamp(90px, 20vw, 180px);
+      animation: flutuar 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 35px #ffd36a);
+    }
+
+    @keyframes flutuar {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 22px;
+      padding: 25px;
+      backdrop-filter: blur(15px);
+      transition: transform 0.3s,
+                  background 0.3s;
+    }
+
+    .glass:hover {
+      transform: translateY(-6px);
+      background: rgba(255,255,255,0.18);
+    }
+
+    .informacoes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .info-icon {
+      font-size: 30px;
+    }
+
+    .info-valor {
+      font-size: 30px;
+      font-weight: bold;
+      margin: 15px 0 5px;
+    }
+
+    .info-label {
+      opacity: 0.75;
+    }
+
+    h2 {
+      margin: 45px 0 20px;
+    }
+
+    .previsao {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 15px;
+    }
+
+    .dia {
+      text-align: center;
+    }
+
+    .dia-icon {
+      font-size: 40px;
+      margin: 20px 0;
+    }
+
+    .dia-temp {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 55px;
+      opacity: 0.6;
+      font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 20px;
+      }
+
+      .hero {
+        margin: 45px 0;
+      }
+
+      .informacoes {
+        grid-template-columns: 1fr;
+      }
+
+      .previsao {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .glass {
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sol {
+        animation: none;
+      }
+
+      .glass {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header>
+      <div class="logo">
+        🌤️ Clima<span>Now</span>
+      </div>
+
+      <div class="badge">
+        ● Painel meteorológico
+      </div>
+    </header>
+
+    <section class="hero">
+
+      <div>
+        <div class="cidade">
+          📍 Várzea Grande, MT
+        </div>
+
+        <div class="temperatura">
+          32°
+        </div>
+
+        <div class="descricao">
+          Ensolarado
+        </div>
+
+        <div class="sensacao">
+          Sensação térmica de 35°C
+        </div>
+      </div>
+
+      <div class="sol">☀️</div>
+
+    </section>
+
+    <section class="informacoes">
+
+      <div class="glass">
+        <div class="info-icon">💧</div>
+        <div class="info-valor">45%</div>
+        <div class="info-label">Umidade do ar</div>
+      </div>
+
+      <div class="glass">
+        <div class="info-icon">💨</div>
+        <div class="info-valor">12 km/h</div>
+        <div class="info-label">Velocidade do vento</div>
+      </div>
+
+      <div class="glass">
+        <div class="info-icon">🌡️</div>
+        <div class="info-valor">35°C</div>
+        <div class="info-label">Sensação térmica</div>
+      </div>
+
+    </section>
+
+    <h2>📅 Previsão dos próximos dias</h2>
+
+    <section class="previsao">
+
+      <div class="glass dia">
+        <p>Segunda</p>
+        <div class="dia-icon">☀️</div>
+        <div class="dia-temp">32°</div>
+      </div>
+
+      <div class="glass dia">
+        <p>Terça</p>
+        <div class="dia-icon">🌤️</div>
+        <div class="dia-temp">30°</div>
+      </div>
+
+      <div class="glass dia">
+        <p>Quarta</p>
+        <div class="dia-icon">🌧️</div>
+        <div class="dia-temp">27°</div>
+      </div>
+
+      <div class="glass dia">
+        <p>Quinta</p>
+        <div class="dia-icon">⛅</div>
+        <div class="dia-temp">29°</div>
+      </div>
+
+      <div class="glass dia">
+        <p>Sexta</p>
+        <div class="dia-icon">☀️</div>
+        <div class="dia-temp">33°</div>
+      </div>
+
+    </section>
+
+    <footer>
+      ClimaNow © 2026 | Dados ilustrativos
+    </footer>
+
+  </div>
+
+</body>
+</html>
